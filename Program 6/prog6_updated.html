@@ -1,0 +1,108 @@
+<html>
+  <head>
+    <title>Calculator</title>
+    <style>
+      body {
+        text-align: center;
+        font-family: Arial;
+        background: #e8eef5;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        margin: 0;
+      }
+
+      input, button {
+        padding: 10px;
+        margin: 8px;
+        border-radius: 8px;
+      }
+
+      input {
+        border: 1px solid gray;
+        width: 75%;
+      }
+
+      button {
+        background: #2563eb;
+        color: white;
+        width: 140px;
+        border: none;
+        cursor: pointer;
+      }
+
+      button:hover {
+        background-color: #1e293b;
+      }
+
+      .cal {
+        background-color: white;
+        width: 400px;
+        padding: 20px;
+        border: 2px solid #2563eb;
+        border-radius: 20px;
+      }
+
+      h1 {
+        color: #1e3a8a;
+      }
+
+      h3 {
+        color: #2563eb;
+      }
+
+      #result {
+        background: #dbeafe;
+        padding: 12px;
+        border-radius: 8px;
+        font-weight: bold;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="cal">
+        <h3>Name :Manoj Vadiraj Y</h3>
+        <h3>USN : 1BI24CS119</h3>
+
+        <h1>Simple Calculator</h1>
+
+        <input id="a" type="number" placeholder="First number" />
+        <input id="b" type="number" placeholder="Second number" />
+        <br />
+
+        <button onclick="cal('+')">Sum</button>
+        <button onclick="cal('-')">Difference</button>
+        <button onclick="cal('*')">Product</button>
+        <button onclick="cal('/')">Quotient</button>
+        <button onclick="cal('%')">Remainder</button>
+        <button onclick="cal('**')">Power</button>
+        <button onclick="cal('sqrt')">Square Root</button>
+        <button onclick="cal('square')">Square</button>
+
+        <p id="result">Result:</p>
+    </div>
+
+    <script>
+      function cal(op) {
+        var a = +document.getElementById("a").value;
+        var b = +document.getElementById("b").value;
+        var r;
+
+        switch (op) {
+          case "+": r = a + b; break;
+          case "-": r = a - b; break;
+          case "*": r = a * b; break;
+          case "/": r = b == 0 ? "Cannot divide by zero" : a / b; break;
+          case "%": r = b == 0 ? "Cannot divide by zero" : a % b; break;
+          case "**": r = a ** b; break;
+          case "sqrt": r = a < 0 ? "Invalid input" : Math.sqrt(a); break;
+          case "square": r = a * a; break;
+        }
+
+        document.getElementById("result").innerHTML = "Result: " + r;
+      }
+    </script>
+  </body>
+</html>
